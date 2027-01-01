@@ -1,0 +1,129 @@
+<div class="form-card">
+
+  <h2>Create short link</h2>
+
+  <form [formGroup]="urlForm"
+        (ngSubmit)="onSubmit()">
+
+    <div class="form-field">
+      <label for="originalUrl">Destination URL</label>
+
+      <input
+        id="originalUrl"
+        type="url"
+        formControlName="originalUrl"
+        placeholder="https://example.com">
+    </div>
+
+    @if (fieldErrors()['originalUrl']) {
+        <span class="error">
+            {{ fieldErrors()['originalUrl'] }}
+        </span>
+    }
+
+    @if (urlForm.controls.originalUrl.touched){
+        @if (urlForm.controls.originalUrl.hasError('required')){
+            <span class="error">
+                Destination URL is required.
+            </span>
+        }
+
+        @if (urlForm.controls.originalUrl.hasError('invalidUrl')){
+            <span class="error">
+                Enter a valid HTTP or HTTPS URL.
+            </span>
+        }
+    }
+
+    <div class="form-field">
+      <label for="customCode">Custom short code</label>
+
+      <input
+        id="customCode"
+        type="text"
+        formControlName="customCode"
+        placeholder="my-custom-link">
+    </div>
+
+    @if (fieldErrors()['customCode']){
+        <span class="error">{{ fieldErrors()['customCode'] }}</span>
+    }
+
+    @if (urlForm.controls.customCode.touched){
+        @if (urlForm.controls.customCode.hasError('minlength')){
+            <span class="error">
+                Minimum 3 characters required.
+            </span>
+        }
+
+        @if (urlForm.controls.customCode.hasError('maxlength')){
+            <span class="error">
+                Maximum 20 characters allowed.
+            </span>
+        }
+
+        @if (urlForm.controls.customCode.hasError('pattern')){
+            <span class="error">
+                Invalid characters in short code.
+            </span>
+        }
+    }
+
+    <div class="form-field">
+      <label for="expireAt">Expiration date</label>
+
+      <input
+        id="expireAt"
+        type="datetime-local"
+        formControlName="expireAt">
+    </div>
+
+    @if (fieldErrors()['expiresAt']){
+        <span class="error">{{ fieldErrors()['expiresAt'] }}</span>
+    }
+
+    @if (urlForm.controls.expireAt.hasError('invalidDate')){
+        <span class = "error">Invalid expiration date</span>
+    }
+
+    @if (urlForm.controls.expireAt.hasError('notFuture')){
+        <span class="error">Expiration must be in the future</span>
+    }
+
+
+    <button type="submit" [disabled]="loading()">
+        @if (loading()){
+            Creating URL...
+        } @else {
+            Shorten URL
+        }
+    </button>
+
+  </form>
+
+  @if (errorMessage()) {
+
+    <div class="error-message" role="alert">
+        {{ errorMessage() }}
+    </div>
+
+  }
+
+  @if (shortUrl(); as url) {
+    <div class="success-message">
+        <h3>Short URL created successfully</h3>
+
+        <a [href]="shortUrl()"
+           target="_blank"
+           rel="noopener noreferrer">
+            {{url}}
+        </a>
+        <button
+            type="button"
+            (click)="copyShortUrl()">
+            {{ copied() ? 'Copied!': 'Copy'}}
+        </button>
+    </div>
+  }
+
+</div>

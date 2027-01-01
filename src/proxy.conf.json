@@ -1,0 +1,18 @@
+{
+    "/api/analytics/**": {
+        "target": "http://localhost:8082",
+        "secure": false
+    },
+    "/api/urls/*/analytics": {
+        "target": "http://localhost:8082",
+        "secure": false
+    },
+    "/api/urls/*/analytics/**": {
+        "target": "http://localhost:8082",
+        "secure": false
+    },
+    "/api/**": {
+        "target": "http://localhost:8081",
+        "secure": false
+    }
+}

@@ -1,0 +1,35 @@
+<h1>{{title}}</h1>
+
+<div class="stats-grid">
+    <app-stat-card
+        label="Total Links"
+        [value]="totalLinks()"
+        (selected)="onCardSelected($event)"
+    >
+    </app-stat-card>
+    <app-stat-card
+        label="Total Clicks"
+        [value]="totalClicks()"
+        (selected)="onCardSelected($event)"
+    >
+    </app-stat-card>
+    <app-stat-card
+        label="Active Links"
+        [value]="activeLinks()"
+        (selected)="onCardSelected($event)"
+    >
+    </app-stat-card>
+    <app-stat-card
+        label="Inactive Links"
+        [value] = "inactiveLinks()"
+        (selected)="onCardSelected($event)"
+    >
+    </app-stat-card>
+
+</div>
+
+<button (click)="refresh()">Refresh</button>
+
+<app-url-create></app-url-create>
+
+

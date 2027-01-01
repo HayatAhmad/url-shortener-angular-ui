@@ -1,0 +1,20 @@
+.header {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 24px;
+
+  background-color: #0f172a;
+  color: white;
+}
+
+.brand {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.subtitle {
+  color: #94a3b8;
+  font-size: 14px;
+}
